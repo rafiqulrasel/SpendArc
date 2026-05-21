@@ -15,6 +15,10 @@ class TransactionModel extends TransactionEntity {
   final DateTime transactionDate;
 
   final bool isExpenseType;
+  
+  @override
+  // ignore: overridden_fields
+  bool isPending;
 
   TransactionModel({
     required this.remoteId,
@@ -22,12 +26,14 @@ class TransactionModel extends TransactionEntity {
     required this.categoryName,
     required this.transactionDate,
     required this.isExpenseType,
+    this.isPending = false,
   }) : super(
     id: remoteId,
     amount: amountValue,
     category: categoryName,
     date: transactionDate,
     isExpense: isExpenseType,
+    isPending: isPending,
   );
 
   factory TransactionModel.fromEntity(TransactionEntity entity) {
@@ -37,6 +43,7 @@ class TransactionModel extends TransactionEntity {
       categoryName: entity.category,
       transactionDate: entity.date,
       isExpenseType: entity.isExpense,
+      isPending: entity.isPending,
     );
   }
 }

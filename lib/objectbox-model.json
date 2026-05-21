@@ -1,0 +1,100 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:8658255970917740737",
+      "lastPropertyId": "13:8926388480935256345",
+      "name": "TransactionModel",
+      "properties": [
+        {
+          "id": "1:425049982637700001",
+          "name": "obId",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "7:5294422929941870819",
+          "name": "remoteId",
+          "indexId": "1:5285264546647693583",
+          "type": 9,
+          "flags": 2080
+        },
+        {
+          "id": "8:609335202771200599",
+          "name": "amountValue",
+          "type": 8
+        },
+        {
+          "id": "9:7641749408977122383",
+          "name": "categoryName",
+          "type": 9
+        },
+        {
+          "id": "10:5369647345999051617",
+          "name": "transactionDate",
+          "type": 10
+        },
+        {
+          "id": "11:922544011813847962",
+          "name": "isExpenseType",
+          "type": 1
+        },
+        {
+          "id": "13:8926388480935256345",
+          "name": "isPending",
+          "type": 1
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "2:6908616886659873816",
+      "lastPropertyId": "4:1384444479004827622",
+      "name": "PendingSyncAction",
+      "properties": [
+        {
+          "id": "1:3068150018239778400",
+          "name": "obId",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:7332132072070110351",
+          "name": "actionType",
+          "type": 9
+        },
+        {
+          "id": "3:6581859678585248801",
+          "name": "remoteId",
+          "type": 9
+        },
+        {
+          "id": "4:1384444479004827622",
+          "name": "transactionJson",
+          "type": 9
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "2:6908616886659873816",
+  "lastIndexId": "1:5285264546647693583",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [
+    6212027766549125673,
+    5740215975669909218,
+    2769469683153976387,
+    4948885692217394833,
+    9093561124689313698,
+    950601182861759753
+  ],
+  "retiredRelationUids": [],
+  "version": 1
+}
