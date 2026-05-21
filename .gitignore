@@ -1,45 +1,79 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-.atom/
-.build/
-.buildlog/
-.history
-.svn/
-.swiftpm/
-migrate_working_dir/
+# ------------------------------------------------------------------
+# Flutter / Dart Core Dependencies & Tooling
+# ------------------------------------------------------------------
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+ephemeral/
 
-# IntelliJ related
+# ------------------------------------------------------------------
+# Automated Code Generation Tools (Injectable, Isar, Hive, ObjectBox)
+# ------------------------------------------------------------------
+*.config.dart
+*.g.dart
+*.freezed.dart
+objectbox.g.dart
+
+# ------------------------------------------------------------------
+# Android Specifics
+# ------------------------------------------------------------------
+android/**/.gradle
+android/local.properties
+android/project.properties
+android/Flutter/build/
+android/app/src/main/res/raw/
+*.jks
+*.keystore
+*.apk
+*.aar
+*.bundle
+
+# ------------------------------------------------------------------
+# iOS/macOS Specifics
+# ------------------------------------------------------------------
+ios/.generated/
+ios/Flutter/.flutter-plugins
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Pods/
+ios/Runner/GeneratedPluginRegistrant.*
+macOS/Pods/
+.symlinks/
+Pods/
+DerivedData/
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+!default.pbxuser
+!default.mode1v3
+!default.mode2v3
+!default.perspectivev3
+
+# ------------------------------------------------------------------
+# IDEs and Editors (VS Code, Android Studio, IntelliJ)
+# ------------------------------------------------------------------
+.idea/
 *.iml
 *.ipr
 *.iws
-.idea/
+.vscode/
+.history/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
-
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
-.dart_tool/
-.flutter-plugins-dependencies
-.pub-cache/
-.pub/
-/build/
-/coverage/
-
-# Symbolication related
-app.*.symbols
-
-# Obfuscation related
-app.*.map.json
-
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
+# ------------------------------------------------------------------
+# OS Generated Files & Secrets
+# ------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.env
+.env.*
