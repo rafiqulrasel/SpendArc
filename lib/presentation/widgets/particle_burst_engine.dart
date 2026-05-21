@@ -21,7 +21,6 @@ class Particle {
 
   void update() {
     position += velocity;
-    // Apply slight friction and gravity simulation
     velocity = Offset(velocity.dx * 0.95, velocity.dy * 0.95 + 0.16);
     life -= decay;
     radius = max(0.0, maxRadius * life);

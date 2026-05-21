@@ -15,7 +15,6 @@ class SyncBloc extends Bloc<SyncEvent, SyncState> {
     on<TransactionBlocStateChanged>(_onTransactionStateChanged);
     on<TriggerManualSync>(_onTriggerManualSync);
 
-    // Stream-based inter-bloc communication:
     _transactionSubscription = transactionBloc.stream.listen((state) {
       if (state is TransactionLoaded) {
         final hasPending = state.transactions.any((t) => t.isPending);
@@ -50,7 +49,6 @@ class SyncBloc extends Bloc<SyncEvent, SyncState> {
 
   @override
   Future<void> close() async {
-    // Proper disposal of StreamSubscription to prevent memory leaks:
     await _transactionSubscription.cancel();
     return super.close();
   }

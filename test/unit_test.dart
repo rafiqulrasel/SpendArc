@@ -15,7 +15,6 @@ import 'package:spend_arc/presentation/blocs/transaction_bloc.dart';
 import 'package:spend_arc/presentation/blocs/transaction_event.dart';
 import 'package:spend_arc/presentation/blocs/transaction_state.dart';
 
-// Setup Mock classes
 class MockTransactionRepository extends Mock implements TransactionRepository {}
 class MockGetTransactionsUseCase extends Mock implements GetTransactionsUseCase {}
 class MockAddTransactionUseCase extends Mock implements AddTransactionUseCase {}
@@ -64,7 +63,6 @@ void main() {
     mockDeleteUseCase = MockDeleteTransactionUseCase();
     mockWatchUseCase = MockWatchTransactionsUseCase();
 
-    // Stub watchTransactions stream to return an empty stream:
     when(() => mockWatchUseCase.call()).thenAnswer((_) => const Stream<void>.empty());
 
     bloc = TransactionBloc(
@@ -80,7 +78,6 @@ void main() {
   });
 
   group('Unit Tests (Module 5)', () {
-    // Test 1: GetTransactionsUseCase Unit Test
     test('GetTransactionsUseCase should return a list of transactions from repository', () async {
       when(() => mockRepository.getTransactions())
           .thenAnswer((_) async => Either.right(testTransactions));
@@ -92,7 +89,6 @@ void main() {
       verify(() => mockRepository.getTransactions()).called(1);
     });
 
-    // Test 2: AddTransactionUseCase Unit Test
     test('AddTransactionUseCase should execute successfully when repository persists entity', () async {
       final newEntity = testTransactions.first;
       when(() => mockRepository.addTransaction(any()))
@@ -105,7 +101,6 @@ void main() {
       verify(() => mockRepository.addTransaction(newEntity)).called(1);
     });
 
-    // Test 3: TransactionBloc LoadTransactions State Transition Test
     blocTest<TransactionBloc, TransactionState>(
       'TransactionBloc should emit Loading then Loaded state with list when LoadTransactions succeeds',
       build: () {
@@ -120,7 +115,6 @@ void main() {
       ],
     );
 
-    // Test 4: TransactionBloc Optimistic Addition State Test
     blocTest<TransactionBloc, TransactionState>(
       'TransactionBloc should emit Loaded state with isPending transaction immediately (optimistic update)',
       build: () {
@@ -142,7 +136,6 @@ void main() {
       ],
     );
 
-    // Test 5: TransactionBloc Optimistic Rollback State Test
     blocTest<TransactionBloc, TransactionState>(
       'TransactionBloc should rollback addition and emit rollbackMessage when repository write fails',
       build: () {
@@ -158,8 +151,8 @@ void main() {
       )),
       verify: (b) {
         final state = b.state as TransactionLoaded;
-        expect(state.transactions, testTransactions); // Reverted to the original list
-        expect(state.rollbackMessage, contains('Failed to persist')); // Rollback warning
+        expect(state.transactions, testTransactions);
+        expect(state.rollbackMessage, contains('Failed to persist'));
       },
     );
   });

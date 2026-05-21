@@ -40,7 +40,7 @@ class _SpringSwipeDismissibleState extends State<SpringSwipeDismissible> with Si
     if (_isDismissed) return;
     setState(() {
       _dragOffset += details.primaryDelta!;
-      if (_dragOffset > 0) _dragOffset = 0; // Lock right swipes
+      if (_dragOffset > 0) _dragOffset = 0;
     });
   }
 
@@ -49,7 +49,6 @@ class _SpringSwipeDismissibleState extends State<SpringSwipeDismissible> with Si
 
     final threshold = -MediaQuery.of(context).size.width * 0.35;
     if (_dragOffset < threshold) {
-      // Complete dismissal
       final finalOffset = -MediaQuery.of(context).size.width;
       _animation = Tween<double>(
         begin: _dragOffset,
@@ -63,13 +62,12 @@ class _SpringSwipeDismissibleState extends State<SpringSwipeDismissible> with Si
         widget.onDismissed();
       });
     } else {
-      // Spring back bounce
       _animation = Tween<double>(
         begin: _dragOffset,
         end: 0.0,
       ).animate(CurvedAnimation(
         parent: _controller,
-        curve: Curves.easeOutBack, // Beautiful spring physics curves
+        curve: Curves.easeOutBack,
       ));
 
       _controller.forward(from: 0.0);
@@ -100,7 +98,6 @@ class _SpringSwipeDismissibleState extends State<SpringSwipeDismissible> with Si
       child: Stack(
         alignment: Alignment.centerRight,
         children: [
-          // Spring background actions
           Positioned.fill(
             child: Container(
               alignment: Alignment.centerRight,
@@ -122,7 +119,6 @@ class _SpringSwipeDismissibleState extends State<SpringSwipeDismissible> with Si
               ),
             ),
           ),
-          // Swiping card
           Transform.translate(
             offset: Offset(_dragOffset, 0.0),
             child: widget.child,

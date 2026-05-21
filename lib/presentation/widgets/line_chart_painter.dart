@@ -84,11 +84,9 @@ class LineChartPainter extends CustomPainter {
 
     const double leftGutter = 35.0;
     
-    // Find absolute maximum amount across both trends for dynamic scaled Y-axis
     final allAmounts = [...expenses.map((t) => t.amount), ...incomes.map((t) => t.amount)];
     final maxAmount = allAmounts.isNotEmpty ? allAmounts.reduce((a, b) => a > b ? a : b) : 0.0;
 
-    // Draw background Grid lines & Left Axis Ruler Numbers:
     final gridPaint = Paint()
       ..color = Colors.white.withOpacity(0.04)
       ..style = PaintingStyle.stroke
@@ -98,7 +96,6 @@ class LineChartPainter extends CustomPainter {
       final y = size.height * (i / 4);
       canvas.drawLine(Offset(leftGutter, y), Offset(size.width, y), gridPaint);
 
-      // Y-axis dollar value calculation (scale goes from bottom=0 to top=maxAmount):
       final gridVal = maxAmount * (1.0 - (i / 4.0));
       final textPainter = TextPainter(
         text: TextSpan(
@@ -118,10 +115,7 @@ class LineChartPainter extends CustomPainter {
       );
     }
 
-    // Plot Income Trend (Green) first:
     _drawCurve(canvas, size, incomes, maxAmount, const Color(0xFF10B981), leftGutter, drawProgress);
-
-    // Plot Expense Trend (Red) next:
     _drawCurve(canvas, size, expenses, maxAmount, const Color(0xFFEF4444), leftGutter, drawProgress);
   }
 
@@ -154,12 +148,10 @@ class LineChartPainter extends CustomPainter {
     for (int i = 0; i < data.length; i++) {
       double x = leftGutter + i * stepX;
       double targetY = size.height - (data[i].amount / (maxAmount == 0 ? 1 : maxAmount) * (size.height - 54)) - 14;
-      // Morph and spring upwards dynamically!
       double y = size.height - (size.height - targetY) * drawProgress;
       points.add(Offset(x, y));
     }
 
-    // Generate Bezier path:
     final path = Path()..moveTo(points.first.dx, points.first.dy);
     for (int i = 0; i < points.length - 1; i++) {
       final p0 = points[i];
@@ -173,7 +165,6 @@ class LineChartPainter extends CustomPainter {
       );
     }
 
-    // Area fill gradient below curve:
     final fillPath = Path.from(path)
       ..lineTo(points.last.dx, size.height)
       ..lineTo(points.first.dx, size.height)
@@ -192,7 +183,6 @@ class LineChartPainter extends CustomPainter {
 
     canvas.drawPath(fillPath, fillPaint);
 
-    // Neon glow underneath path
     final glowPaint = Paint()
       ..color = color.withOpacity(0.18)
       ..style = PaintingStyle.stroke
@@ -207,7 +197,6 @@ class LineChartPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     canvas.drawPath(path, linePaint);
 
-    // Draw node circles and dynamic labels:
     final circlePaint = Paint()..color = Colors.white;
     final borderPaint = Paint()
       ..color = color
@@ -219,9 +208,8 @@ class LineChartPainter extends CustomPainter {
 
     for (int i = 0; i < data.length; i++) {
       final point = points[i];
-      // Only render nodes and tooltips when they've risen off the bottom to avoid clutter on start
       if (drawProgress > 0.15) {
-        canvas.drawCircle(point, 8.0, pulsePaint); // Pulsating aura
+        canvas.drawCircle(point, 8.0, pulsePaint);
         canvas.drawCircle(point, 4, circlePaint);
         canvas.drawCircle(point, 4, borderPaint);
         _drawLabel(canvas, point, data[i], color, leftGutter, size.width);
@@ -248,7 +236,6 @@ class LineChartPainter extends CustomPainter {
     const double verticalPadding = 3.0;
     final double labelYOffset = textPainter.height + 12;
 
-    // Dynamic clamping to prevent boundary clipping:
     double labelX = point.dx;
     final double halfWidth = textPainter.width / 2 + horizontalPadding;
     if (labelX - halfWidth < leftGutter) {

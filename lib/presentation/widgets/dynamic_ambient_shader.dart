@@ -36,13 +36,11 @@ class _DynamicAmbientShaderState extends State<DynamicAmbientShader>
       builder: (context, child) {
         return Stack(
           children: [
-            // Underlying dynamic fluid painter
             Positioned.fill(
               child: CustomPaint(
                 painter: _FluidAmbientPainter(_controller.value),
               ),
             ),
-            // Glassmorphic frosting blur filter overlay
             Positioned.fill(
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 70, sigmaY: 70),

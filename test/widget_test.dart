@@ -6,7 +6,6 @@ import 'package:spend_arc/presentation/widgets/line_chart_painter.dart';
 
 void main() {
   group('Widget Tests (Module 5)', () {
-    // Widget Test 1: Dashboard Arc Meter Widget Test
     testWidgets('AnimatedArcMeter should render CustomPaint with easeOutBack dynamic paint', (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(
@@ -20,18 +19,15 @@ void main() {
         ),
       );
 
-      // Verify CustomPaint is present in the tree
       final customPaintFinder = find.byWidgetPredicate(
         (widget) => widget is CustomPaint && widget.painter is ArcMeterPainter,
       );
       expect(customPaintFinder, findsOneWidget);
 
-      // Trigger frame transition to verify smooth animation progression
       await tester.pump(const Duration(milliseconds: 100));
       expect(customPaintFinder, findsOneWidget);
     });
 
-    // Widget Test 2: Bezier Line Chart Widget Test
     testWidgets('AnimatedLineChart should render CustomPaint Bezier lines from transactions list', (WidgetTester tester) async {
       final testList = [
         TransactionEntity(
@@ -66,13 +62,11 @@ void main() {
         ),
       );
 
-
       final customPaintFinder = find.byWidgetPredicate(
         (widget) => widget is CustomPaint && widget.painter is LineChartPainter,
       );
       expect(customPaintFinder, findsOneWidget);
 
-      // Let animation finish completely
       await tester.pumpAndSettle();
       expect(customPaintFinder, findsOneWidget);
     });
